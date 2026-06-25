@@ -6,7 +6,7 @@ import Quickshell.Services.SystemTray
 // System tray. Left-click activates, middle = secondary, right = context menu.
 Pill {
     id: root
-    spacing: 10
+    spacing: 5
     visible: SystemTray.items.values.length > 0
 
     Repeater {

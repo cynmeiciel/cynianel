@@ -15,13 +15,6 @@ Pill {
         onTriggered: root.now = new Date()
     }
 
-    Icon {
-        Layout.alignment: Qt.AlignVCenter
-        text: "schedule"
-        color: Theme.pink
-        font.pixelSize: 15
-    }
-
     Text {
         Layout.alignment: Qt.AlignVCenter
         text: Qt.formatDateTime(root.now, "HH:mm")
@@ -39,7 +32,7 @@ Pill {
 
     Text {
         Layout.alignment: Qt.AlignVCenter
-        text: Qt.formatDateTime(root.now, "ddd dd MMM")
+        text: Qt.formatDateTime(root.now, "dddd, dd MMMM yyyy")
         color: Theme.cyan
         font.family: Theme.font
         font.pixelSize: Theme.fontSize

@@ -21,8 +21,8 @@ PanelWindow {
         anchors.fill: parent
         radius: Theme.radius
         color: Theme.panel
-        border.width: 1
-        border.color: Qt.rgba(Theme.cyan.r, Theme.cyan.g, Theme.cyan.b, 0.12)
+        border.width: 3
+        border.color: Theme.pink
 
         // ── Left: workspaces + focused window ──────────────────────
         Row {
