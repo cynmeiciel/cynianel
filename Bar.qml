@@ -50,10 +50,7 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
             spacing: Theme.gap
 
-            Pill {
-                width: 400
-                MediaPlayer {} 
-            }
+            MediaPlayer {}
             Pill {
                 spacing: 10
                 Audio {}
