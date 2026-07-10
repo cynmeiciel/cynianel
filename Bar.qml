@@ -32,6 +32,7 @@ PanelWindow {
             spacing: Theme.gap
 
             Workspaces {}
+            Tray {}
             ActiveWindow {}
         }
 
@@ -49,10 +50,14 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
             spacing: Theme.gap
 
-            Tray {}
+            Pill {
+                width: 400
+                MediaPlayer {} 
+            }
             Pill {
                 spacing: 10
                 Audio {}
+                SysMon {} 
                 Network {}
                 Battery {}
             }
