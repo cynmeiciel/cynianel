@@ -43,7 +43,7 @@ PanelWindow {
             ClockWidget { bar: bar }
         }
 
-        // ── Right: tray, audio, network, battery, notifications ────
+        // ── Right: media, system status, notepad, notifications ───
         Row {
             anchors.right: parent.right
             anchors.rightMargin: Theme.padding
@@ -52,12 +52,13 @@ PanelWindow {
 
             MediaPlayer {}
             Pill {
-                spacing: 10
+                spacing: Theme.statGap
                 Audio {}
                 SysMon {} 
                 Network {}
                 Battery {}
             }
+            Notepad { bar: bar }
             NotifToggle {}
         }
     }

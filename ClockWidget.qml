@@ -5,7 +5,7 @@ import QtQuick.Layouts
 Pill {
     id: root
     property var bar
-    spacing: 8
+    spacing: 4
     hovered: hh.hovered || popupOpen
     property bool popupOpen: false
 
@@ -15,13 +15,10 @@ Pill {
         onTriggered: root.now = new Date()
     }
 
-    Text {
-        Layout.alignment: Qt.AlignVCenter
-        text: Qt.formatDateTime(root.now, "HH:mm")
-        color: Theme.text
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize
+    StatText {
+        samples: ["00:00"]
         font.bold: true
+        text: Qt.formatDateTime(root.now, "HH:mm")
     }
 
     Rectangle {  // separator
@@ -30,12 +27,11 @@ Pill {
         color: Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.2)
     }
 
-    Text {
-        Layout.alignment: Qt.AlignVCenter
+    StatText {
+        samples: ["Wednesday, 30 September 2026", "Wednesday, 28 September 2028"]
+        horizontalAlignment: Text.AlignHCenter
         text: Qt.formatDateTime(root.now, "dddd, dd MMMM yyyy")
         color: Theme.cyan
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize
     }
 
     HoverHandler { id: hh }

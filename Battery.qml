@@ -5,7 +5,7 @@ import Quickshell.Services.UPower
 // Battery via UPower. Colour shifts when low; green bolt when charging.
 RowLayout {
     id: root
-    spacing: 6
+    spacing: Theme.statSpacing
 
     readonly property var dev: UPower.displayDevice
     readonly property bool present: dev && dev.isLaptopBattery
@@ -19,6 +19,8 @@ RowLayout {
 
     Icon {
         Layout.alignment: Qt.AlignVCenter
+        Layout.leftMargin: -5
+        Layout.rightMargin: -2
         color: root.charging ? Theme.green
             : root.pct <= 15 ? Theme.red
             : root.pct <= 30 ? Theme.yellow : Theme.cyan
@@ -32,11 +34,7 @@ RowLayout {
             : root.pct >= 5  ? "battery_1_bar" : "battery_alert"
     }
 
-    Text {
-        Layout.alignment: Qt.AlignVCenter
-        text: root.pct + "%"
-        color: Theme.text
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize
+    StatText {
+        text: percent(root.pct)
     }
 }

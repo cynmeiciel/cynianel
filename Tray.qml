@@ -7,7 +7,11 @@ import Quickshell.Services.SystemTray
 Pill {
     id: root
     spacing: 5
-    visible: SystemTray.items.values.length > 0
+
+    // Room for `slots` icons; only grows if more than that are running.
+    readonly property int slots: 5
+    readonly property int shown: Math.max(slots, SystemTray.items.values.length)
+    fixedWidth: shown * 18 + (shown - 1) * spacing + Theme.padding * 3
 
     Repeater {
         model: SystemTray.items

@@ -7,12 +7,12 @@ Pill {
     id: root
     readonly property var win: ToplevelManager.activeToplevel
     visible: win !== null && title.text.length > 0
-    width: 500
+    fixedWidth: 470
 
     Text {
         id: title
         Layout.alignment: Qt.AlignVCenter
-        Layout.maximumWidth: 490
+        Layout.maximumWidth: root.fixedWidth - Theme.padding * 3
         text: root.win ? (root.win.title || root.win.appId || "") : ""
         color: Theme.text
         font.family: Theme.font

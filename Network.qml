@@ -6,7 +6,7 @@ import Quickshell.Io
 // Network status via nmcli polling. Click opens the connection editor; refresh every 5s.
 RowLayout {
     id: root
-    spacing: 6
+    spacing: Theme.statSpacing
 
     property string kind: "off"   // "wifi" | "ethernet" | "off"
     property int sig: 0
@@ -42,6 +42,8 @@ RowLayout {
 
     Icon {
         Layout.alignment: Qt.AlignVCenter
+        Layout.leftMargin: 2
+        Layout.rightMargin: 1
         color: root.kind === "off" ? Theme.red : Theme.cyan
         text: root.kind === "ethernet" ? "lan"
             : root.kind === "off" ? "signal_wifi_off"
@@ -49,12 +51,8 @@ RowLayout {
             : root.sig >= 40 ? "wifi_2_bar" : "wifi_1_bar"
     }
 
-    Text {
-        Layout.alignment: Qt.AlignVCenter
-        text: root.kind === "off" ? "off" : (root.kind === "wifi" ? root.sig + "%" : "wired")
-        color: Theme.text
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize
+    StatText {
+        text: root.kind === "off" ? "off" : (root.kind === "wifi" ? percent(root.sig) : "LAN")
     }
 
     HoverHandler { cursorShape: Qt.PointingHandCursor }

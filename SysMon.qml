@@ -6,7 +6,7 @@ import Quickshell.Io
 // Color shifts yellow at 50 %, red at 80 %.
 RowLayout {
     id: root
-    spacing: 6
+    spacing: Theme.statSpacing
 
     property int cpu: 0
     property int ram: 0
@@ -47,27 +47,24 @@ RowLayout {
 
     Icon {
         Layout.alignment: Qt.AlignVCenter
+        Layout.leftMargin: -1
         text: "planner_review"
         color: root.accent(root.cpu)
     }
-    Text {
-        Layout.alignment: Qt.AlignVCenter
-        text: root.cpu + "%"
+    StatText {
+        text: percent(root.cpu)
         color: root.accent(root.cpu)
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize
     }
 
     Icon {
         Layout.alignment: Qt.AlignVCenter
+        Layout.leftMargin: Theme.statGap - Theme.statSpacing - 2
+        Layout.rightMargin: -1
         text: "memory"
         color: root.accent(root.ram)
     }
-    Text {
-        Layout.alignment: Qt.AlignVCenter
-        text: root.ram + "%"
+    StatText {
+        text: percent(root.ram)
         color: root.accent(root.ram)
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize
     }
 }

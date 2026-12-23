@@ -6,12 +6,13 @@ Rectangle {
     id: root
     default property alias content: layout.data
     property int spacing: 8
+    property real fixedWidth: 0   // 0 = fit the content
     property bool hovered: hov.hovered
 
     radius: Theme.pillRadius
     border.color: Theme.blue
     color: hovered ? Theme.pillHover : Theme.pill
-    implicitWidth: layout.implicitWidth + Theme.padding * 3
+    implicitWidth: fixedWidth > 0 ? fixedWidth : layout.implicitWidth + Theme.padding * 3
     implicitHeight: Theme.barHeight - Theme.gap
     Behavior on color { ColorAnimation { duration: 120 } }
 

@@ -33,6 +33,11 @@ Singleton {
     readonly property int   pillRadius:  10
     readonly property int   padding:     6
 
+    // Status pill (audio, cpu, ram, network, battery). The icons there also have small
+    // margins that cancel out the different blank space built into each glyph.
+    readonly property int   statSpacing: 4   // icon to its value
+    readonly property int   statGap:     10  // one reading to the next
+
     // ── Fonts ──────────────────────────────────────────────────────
     readonly property string font:   "Nunito Heavy"
     readonly property string icons:  "Material Symbols Rounded"

@@ -6,7 +6,7 @@ import Quickshell.Services.Pipewire
 // Volume: scroll to adjust, click to mute, right-click opens pavucontrol.
 RowLayout {
     id: root
-    spacing: 6
+    spacing: Theme.statSpacing
 
     readonly property var sink: Pipewire.defaultAudioSink
     readonly property bool muted: sink && sink.audio ? sink.audio.muted : false
@@ -16,18 +16,15 @@ RowLayout {
 
     Icon {
         Layout.alignment: Qt.AlignVCenter
+        Layout.rightMargin: -2
         color: root.muted ? Theme.red : Theme.cyan
         text: root.muted ? "volume_off"
             : root.vol === 0 ? "volume_mute"
             : root.vol < 50 ? "volume_down" : "volume_up"
     }
 
-    Text {
-        Layout.alignment: Qt.AlignVCenter
-        text: root.muted ? "muted" : root.vol + "%"
-        color: Theme.text
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize
+    StatText {
+        text: root.muted ? "off" : percent(root.vol)
     }
 
     HoverHandler { cursorShape: Qt.PointingHandCursor }

@@ -18,7 +18,7 @@ PopupWindow {
     }
 
     visible: isOpen
-    implicitWidth: 260
+    implicitWidth: 250
     implicitHeight: col.implicitHeight + 24
     color: "transparent"
 

@@ -48,13 +48,15 @@ Pill {
     // Track info
     Text {
         Layout.alignment: Qt.AlignVCenter
-        Layout.maximumWidth: 400
+        Layout.preferredWidth: 239
         elide: Text.ElideRight
         text: {
             const p = root.player
             if (!p) return ""
             return [p.trackArtist, p.trackTitle].filter(s => s).join(" – ")
         }
+        horizontalAlignment: Text.AlignHCenter
+        
         color: Theme.text
         font.family: Theme.font
         font.pixelSize: Theme.fontSize
