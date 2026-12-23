@@ -16,6 +16,7 @@ Pill {
     }
 
     StatText {
+        Layout.topMargin: Theme.textNudge
         samples: ["00:00"]
         font.bold: true
         text: Qt.formatDateTime(root.now, "HH:mm")
@@ -28,6 +29,7 @@ Pill {
     }
 
     StatText {
+        Layout.topMargin: Theme.textNudge
         samples: ["Wednesday, 30 September 2026", "Wednesday, 28 September 2028"]
         horizontalAlignment: Text.AlignHCenter
         text: Qt.formatDateTime(root.now, "dddd, dd MMMM yyyy")

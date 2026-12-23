@@ -43,4 +43,7 @@ Singleton {
     readonly property string icons:  "Material Symbols Rounded"
     readonly property int    fontSize:  15
     readonly property int    iconSize:  20
+    // Top margin for text-only pills: the font leaves room for descenders, so
+    // letters sit too high when centered. Moves the text down by half this value.
+    readonly property int    textNudge: 2
 }

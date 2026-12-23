@@ -12,6 +12,7 @@ Pill {
     Text {
         id: title
         Layout.alignment: Qt.AlignVCenter
+        Layout.topMargin: Theme.textNudge
         Layout.maximumWidth: root.fixedWidth - Theme.padding * 3
         text: root.win ? (root.win.title || root.win.appId || "") : ""
         color: Theme.text

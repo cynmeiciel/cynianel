@@ -22,10 +22,12 @@ PopupWindow {
     implicitHeight: col.implicitHeight + 24
     color: "transparent"
 
+    // Centered under the clock; resolved each time the popup opens.
     anchor {
-        window: bar
-        rect.x: anchorItem ? anchorItem.mapToItem(null, 0, 0).x + anchorItem.width / 2 - 130 : 0
-        rect.y: Theme.barHeight + 2
+        item: pop.anchorItem
+        edges: Edges.Bottom
+        gravity: Edges.Bottom
+        margins.bottom: -(Theme.gap / 2 + 2)   // clear the bar's bottom edge
     }
 
     onIsOpenChanged: if (!isOpen) monthOffset = 0
@@ -71,6 +73,7 @@ PopupWindow {
 
             // ── Weekday header ─────────────────────────────────────
             Row {
+                anchors.horizontalCenter: parent.horizontalCenter
                 Repeater {
                     model: ["Mo","Tu","We","Th","Fr","Sa","Su"]
                     Text {
@@ -84,6 +87,7 @@ PopupWindow {
 
             // ── Day grid ───────────────────────────────────────────
             Grid {
+                anchors.horizontalCenter: parent.horizontalCenter
                 columns: 7
                 Repeater {
                     // 42 cells (6 weeks). Compute starting Monday offset.
