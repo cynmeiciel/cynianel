@@ -43,7 +43,7 @@ PanelWindow {
             ClockWidget { bar: bar }
         }
 
-        // ── Right: media, system status, notepad, notifications ───
+        // ── Right: media, system status, clipboard, notepad, notifications ───
         Row {
             anchors.right: parent.right
             anchors.rightMargin: Theme.padding
@@ -58,6 +58,7 @@ PanelWindow {
                 Network {}
                 Battery {}
             }
+            Clipboard { bar: bar }
             Notepad { bar: bar }
             NotifToggle {}
         }

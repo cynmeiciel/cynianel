@@ -48,7 +48,7 @@ Pill {
     // Track info
     Text {
         Layout.alignment: Qt.AlignVCenter
-        Layout.preferredWidth: 239
+        Layout.preferredWidth: 191
         elide: Text.ElideRight
         text: {
             const p = root.player
