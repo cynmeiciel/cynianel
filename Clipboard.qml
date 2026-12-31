@@ -190,18 +190,15 @@ Pill {
                             onExited: (code) => { if (code === 0) thumb.source = "file://" + Clip.thumbDir + "/" + row.modelData.id; }
                         }
 
-                        Icon {
+                        IconButton {
                             id: del
                             anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
                             opacity: row.current || rowHover.hovered ? 1 : 0
                             text: "close"
                             font.pixelSize: 16
-                            color: delHover.hovered ? Theme.red : Theme.subtext
-                            HoverHandler { id: delHover }
-                            TapHandler {
-                                gesturePolicy: TapHandler.WithinBounds   // don't also copy the row
-                                onTapped: view.remove(row.modelData)
-                            }
+                            normalColor: Theme.subtext
+                            hoverColor: Theme.red
+                            onClicked: view.remove(row.modelData)
                         }
                     }
 

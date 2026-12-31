@@ -20,6 +20,9 @@ Pill {
     property string scratchpadName: ""
     property bool scratchpadOpen: false
 
+    // With a Lua config, Hyprland expects dispatchers as Lua too.
+    function go(workspace) { Hyprland.dispatch(`hl.dsp.focus({ workspace = ${workspace} })`); }
+
     function isFocused(ws) {
         return Hyprland.focusedWorkspace && ws.id === Hyprland.focusedWorkspace.id;
     }
@@ -51,8 +54,8 @@ Pill {
 
     WheelHandler {
         onWheel: (e) => {
-            if (e.angleDelta.y < 0) Hyprland.dispatch("workspace e+1");
-            else Hyprland.dispatch("workspace e-1");
+            if (e.angleDelta.y < 0) root.go('"e+1"');
+            else root.go('"e-1"');
         }
     }
 
@@ -87,7 +90,7 @@ Pill {
 
             HoverHandler { id: sh }
             TapHandler {
-                onTapped: Hyprland.dispatch("togglespecialworkspace " + root.scratchpadName)
+                onTapped: Hyprland.dispatch(`hl.dsp.workspace.toggle_special("${root.scratchpadName}")`)
             }
         }
 
@@ -129,7 +132,7 @@ Pill {
 
                     HoverHandler { id: hh }
                     TapHandler {
-                        onTapped: Hyprland.dispatch("workspace " + dot.modelData.id)
+                        onTapped: root.go(dot.modelData.id)
                     }
                 }
             }

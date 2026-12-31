@@ -50,7 +50,7 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
             spacing: Theme.gap
 
-            MediaPlayer {}
+            MediaPlayer { bar: bar }
             Pill {
                 spacing: Theme.statGap
                 Audio {}
@@ -60,7 +60,7 @@ PanelWindow {
             }
             Clipboard { bar: bar }
             Notepad { bar: bar }
-            NotifToggle {}
+            NotifToggle { bar: bar }
         }
     }
 }
